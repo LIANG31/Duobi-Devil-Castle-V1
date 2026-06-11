@@ -1,0 +1,8 @@
+# Godot 4
+.godot/
+*.import
+export_credentials
+
+# OS
+.DS_Store
+Thumbs.db

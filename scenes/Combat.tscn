@@ -1,0 +1,278 @@
+[gd_scene load_steps=7 format=3 uid="uid://d1combatscene01"]
+
+[ext_resource type="Script" path="res://scenes/Combat.gd" id="1_combat"]
+
+[sub_resource type="StyleBoxFlat" id="topbar_sb"]
+bg_color = Color(0, 0, 0, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="turn_sb"]
+bg_color = Color(0.5, 0.08, 0.08, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.6, 0.3, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 14.0
+content_margin_top = 3.0
+content_margin_right = 14.0
+content_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="log_sb"]
+bg_color = Color(0, 0, 0, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.25, 0.25, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_left = 8.0
+content_margin_top = 5.0
+content_margin_right = 8.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="orb_sb"]
+bg_color = Color(0.03, 0.35, 0.6, 0.95)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.73, 0.9, 1, 1)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_left = 40
+corner_radius_bottom_right = 40
+
+[sub_resource type="StyleBoxFlat" id="pinfo_sb"]
+bg_color = Color(0, 0, 0, 0.5)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+
+[node name="Combat" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_combat")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+offset_bottom = 160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("topbar_sb")
+
+[node name="DeckInfo" type="Label" parent="TopBar"]
+layout_mode = 1
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 320.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "抽牌:0 棄牌:0"
+
+[node name="TurnLabel" type="Label" parent="TopBar"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -70.0
+offset_top = 5.0
+offset_right = 70.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(1, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("turn_sb")
+text = "1 回合"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StageLabel" type="Label" parent="TopBar"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 16
+text = "1F"
+horizontal_alignment = 2
+
+[node name="PlayerBattler" type="TextureRect" parent="."]
+offset_left = 150.0
+offset_top = 240.0
+offset_right = 310.0
+offset_bottom = 430.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerBubble" type="PanelContainer" parent="."]
+visible = false
+offset_left = 150.0
+offset_top = 150.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="PlayerBubble"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 5
+
+[node name="BubbleLabel" type="Label" parent="PlayerBubble/Margin"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayerInfo" type="VBoxContainer" parent="."]
+offset_left = 130.0
+offset_top = 438.0
+offset_right = 330.0
+offset_bottom = 510.0
+theme_override_constants/separation = 1
+
+[node name="NameLabel" type="Label" parent="PlayerInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "豆比使者"
+horizontal_alignment = 1
+
+[node name="HPLabel" type="Label" parent="PlayerInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 1, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "40/40"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="PlayerInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 17
+text = "狀態正常"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EnemyRow" type="Control" parent="."]
+offset_left = 520.0
+offset_top = 60.0
+offset_right = 1280.0
+offset_bottom = 540.0
+mouse_filter = 2
+
+[node name="LogPanel" type="Panel" parent="."]
+offset_left = 8.0
+offset_top = 556.0
+offset_right = 300.0
+offset_bottom = 624.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("log_sb")
+
+[node name="LogLabel" type="Label" parent="LogPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = -8.0
+offset_bottom = -5.0
+theme_override_colors/font_color = Color(0.78, 0.78, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "戰鬥開始..."
+vertical_alignment = 2
+autowrap_mode = 2
+
+[node name="Hand" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EnergyOrb" type="Panel" parent="."]
+offset_left = 18.0
+offset_top = 636.0
+offset_right = 88.0
+offset_bottom = 706.0
+theme_override_styles/panel = SubResource("orb_sb")
+
+[node name="EnergyLabel" type="Label" parent="EnergyOrb"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.1, 0.2, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "0/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EndTurnButton" type="Button" parent="."]
+offset_left = 1092.0
+offset_top = 652.0
+offset_right = 1264.0
+offset_bottom = 706.0
+theme_override_font_sizes/font_size = 20
+text = "結束回合"
+
+[node name="FX" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DragArrow" type="Line2D" parent="FX"]
+width = 6.0
+default_color = Color(1, 0.85, 0.2, 0.8)
